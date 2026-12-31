@@ -1,8 +1,35 @@
-# Excel Table Appender
+<div align="center">
+
+# 📊 Excel Table Appender
+
+**Dezenas de planilhas, uma tabela mestre, menos de 1 minuto.**
+
+Consolida as linhas que importam sem abrir o arquivo mestre inteiro.
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Excel](https://img.shields.io/badge/Excel-217346?style=for-the-badge)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+![Licença MIT](https://img.shields.io/badge/Licença-MIT-2ea44f?style=for-the-badge)
+
+</div>
 
 > **EN summary:** Python tool that reads many daily spreadsheets, keeps only the rows where a key column (e.g. "Motivo"/reason) is filled, and appends them to a table in a master `.xlsx` workbook by editing the file's internal XML — so the (large, pivot-heavy) master is never loaded into memory. It reuses pre-built formula rows, never touches formula columns, verifies every written row, makes a backup first and aborts without changes on any inconsistency. No Excel installation needed.
 
-Ferramenta em Python que **consolida em uma tabela mestre as linhas relevantes de dezenas de planilhas**, sem abrir o arquivo mestre inteiro.
+## Sumário
+
+- [O problema](#o-problema)
+- [A solução](#a-solução)
+- [Resultado](#resultado)
+- [Recursos](#recursos)
+- [Requisitos](#requisitos)
+- [Como rodar no seu computador](#como-rodar-no-seu-computador)
+- [Configuração](#configuração)
+- [Como usar](#como-usar)
+- [Estrutura de pastas](#estrutura-de-pastas)
+- [Testes](#testes)
+- [Segurança e boas práticas](#segurança-e-boas-práticas)
+- [Limitações](#limitações)
+- [Licença e autor](#licença-e-autor)
 
 ## O problema
 
@@ -57,7 +84,7 @@ Em uma rodada real, com **72 arquivos (146 linhas com motivo)**, o trabalho manu
 - `openpyxl`
 - Arquivo mestre em `.xlsx`, salvo pelo Excel, com uma **Tabela do Excel** na aba de destino e **linhas reservadas** com as colunas de fórmula já preenchidas
 
-## Instalação
+## Como rodar no seu computador
 
 ```bash
 git clone https://github.com/gabrielermogenes/excel-table-appender.git
@@ -104,7 +131,7 @@ Nos comentários do código, "A..O" são as colunas de dados e "P..U" as colunas
 
 **Feche o arquivo mestre no Excel antes de rodar.** Se ele estiver aberto, o script avisa e não altera nada.
 
-## Estrutura
+## Estrutura de pastas
 
 ```
 excel-table-appender/
@@ -142,10 +169,8 @@ Os testes geram planilhas sintéticas (sem nenhum dado real) e cobrem: filtro da
 - Remove o `calcChain.xml` do mestre (o Excel recria sozinho ao abrir).
 - Mestre em `.xlsx` (não `.xlsm`).
 
-## Licença
+## Licença e autor
 
-MIT. Veja o arquivo [LICENSE](LICENSE).
+Distribuído sob a licença [MIT](LICENSE).
 
-## Autor
-
-**Gabriel Ermogenes de Paula** — [LinkedIn](https://www.linkedin.com/in/devgabrielermogenes) · [GitHub](https://github.com/gabrielermogenes)
+Feito por **Gabriel Ermogenes**: [GitHub](https://github.com/gabrielermogenes) · [LinkedIn](https://www.linkedin.com/in/devgabrielermogenes)
